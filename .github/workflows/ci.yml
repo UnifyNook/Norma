@@ -3,8 +3,15 @@ name: CI
 on:
   push:
     branches: ['**']
+    # 仅改动 CI 各步骤不消费的纯文档 / 仓库元信息时不触发
+    paths-ignore:
+      - '**.md'
+      - '.gitignore'
   pull_request:
-  workflow_call:
+    paths-ignore:
+      - '**.md'
+      - '.gitignore'
+  workflow_call: # 供 release.yml 复用：打包前必须先过这里全部检查
 
 permissions:
   contents: read
