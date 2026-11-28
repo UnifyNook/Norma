@@ -15,7 +15,8 @@ Norma 是 Go 语言通用 **Agent Harness SDK**（module `github.com/UnifyNook/N
 ## 全局要点
 
 - 纯 Go 库仓库：无前端、无数据库；Go 版本以 go.mod 为准（当前 1.26，使用了 `iter`）。
-- **本地联调**：上层应用通过 `go.work`（gitignore，不提交）把本仓库替换为本地路径；本仓库内不要提交 go.work。
+- **版本消费**：上层应用以 go.mod 锁定版本的普通模块消费本仓库（从 GitHub 拉取）；本仓库的改动先打 tag，上层再 `go get` 升级。
+- **本地联调**：仅在联调未发布的本地改动时，由上层应用在其仓库根临时 `go work init . <本仓库路径>`（go.work 不提交）做本地路径覆盖，联调完删除；本仓库内不要提交 go.work。
 - `docs/` 是本地设计文档（AGENTS.md 指南等），在 .gitignore 中，不入库；引用其中结论时以代码为准。
 - **提交规范**：Conventional Commits（`feat:` / `fix:` / `ci:` …），描述用中文，scope 用包名（如 `fix(llm):`）。
 
